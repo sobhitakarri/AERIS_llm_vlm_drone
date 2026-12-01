@@ -285,13 +285,13 @@
           4. Closed-Loop Target Tracking &amp; Dynamic Replanning
         </h3>
         <p>
-          Unlike open-loop scripted waypoints, AERIS continuously tracks target centroids in the overhead height map at 10 Hz during hover or standoff inspection. If an external perturbation shifts the target position by $\Delta p > 15\text{ cm}$:
+          Unlike open-loop scripted waypoints, AERIS continuously tracks target centroids in the overhead height map at 10 Hz during hover or standoff inspection. If an external perturbation shifts the target more than $0.3\text{ m}$ from the position the plan was built for, on three consecutive updates:
         </p>
         <div class="math-block">
-          $$\Delta p(t) = \|p_{\text{target}}(t) - p_{\text{target}}(0)\| > 0.15\text{ m} \implies \operatorname{TriggerReplan}()$$
+          $$\|\hat{p}_{\text{target}}(t_j) - p_{\text{plan}}\| > 0.3\text{ m}, \;\; j = k-2,\, k-1,\, k \implies \operatorname{TriggerReplan}()$$
         </div>
         <p>
-          The active trajectory is interrupted, an updated smooth path is interpolated within 0.4 seconds, and the quadrotor converges to the relocated goal (evaluated in Case 09, where a 36 cm mid-hover target shift is successfully tracked with 5.0 cm final accuracy).
+          The plan is then updated to the new position, with a 2 s cool-down between replans and at most three replans per mission. In Case 09, a 36 cm mid-hover target shift caused one replan and the quadrotor finished 5.0 cm from the new position. In three separate paired trials with a moved target, the replan was issued 1.3&ndash;1.6 s (simulation time) after the move.
         </p>
 
         <!-- Subsection 5: Multi-Gate Visual Reasoning & Onboard Geometry -->
@@ -616,7 +616,7 @@
           <div class="qualitative-card-body">
             <div class="qualitative-card-title">&ldquo;Target moved 36 cm mid-hover &rarr; UAV Replans&rdquo;</div>
             <div class="qualitative-card-desc">
-              During active hover, the target bottle is physically moved by 36 cm. The height-map tracker flags displacement within 0.4s and interrupts flight setpoints to re-engage at <b>5.0 cm</b> accuracy.
+              During active hover, the target bottle is physically moved by 36 cm. The height-map tracker confirms a shift beyond 0.3 m over three updates, replans once and re-engages at <b>5.0 cm</b> accuracy.
             </div>
             <div class="qualitative-meta">
               <span>CASE 09 &bull; REPLAN</span>

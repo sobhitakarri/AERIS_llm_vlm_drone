@@ -7,6 +7,8 @@ the scene changes. The target vehicle is a LiteWing ESP32-S3 micro-quadrotor;
 development and evaluation run against a Simulink / Simscape Multibody /
 Unreal digital twin.
 
+**Project page:** <https://sobhitakarri.github.io/AERIS_llm_vlm_drone/> (source: [docs/index.html](docs/index.html))
+
 ![Ground station during a mission on the digital twin](reports/twin_results/images/dashboard_mission.png)
 
 ```
@@ -106,7 +108,10 @@ the scene are JSON files. Details: [matlab/twin/README.md](matlab/twin/README.md
    must match one of those physical objects; a box on bare floor is rejected
    and the mission is refused (`backend/vision/fast_cv.py`).
 4. The object is then followed in the height map, so a moved target triggers
-   a replan and a vanished one is reported lost rather than flown to.
+   a replan and a vanished one is reported lost rather than flown to. A replan
+   needs the target to be more than 0.3 m from the position the plan was built
+   for on three consecutive updates, with a 2 s cool-down and at most three
+   replans per mission (`backend/runtime/replan_manager.py`).
 
 This check stops a box on nothing. It does not stop a model that boxes a real
 but wrong object; that depends on the model.

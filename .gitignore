@@ -14,6 +14,9 @@ LiteWing_repo/
 reports/
 thesis/
 
+# The paper draft is kept locally until it is published
+paper/
+
 # Simulink build artefacts (the twin model is generated from matlab/twin/config)
 slprj/
 *.mexw64
